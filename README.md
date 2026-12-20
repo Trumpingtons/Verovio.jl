@@ -1,6 +1,6 @@
 # Verovio.jl
 
-Julia interface to [Verovio](https://www.verovio.org), the music engraving library of the RISM Digital Center. It reads MEI, MusicXML, ABC, Plaine & Easie, CMME and Volpiano, draws scores as SVG, and writes MEI, Plaine & Easie, MIDI and timemaps. Its library is built without Humdrum.
+Julia interface to [Verovio](https://www.verovio.org), the music engraving library of the RISM Digital Center. It reads MEI, MusicXML, Humdrum, ABC, Plaine & Easie, CMME and Volpiano, draws scores as SVG, and writes MEI, Plaine & Easie, MIDI and timemaps. It does not write Humdrum.
 
 Verovio.jl covers Verovio's whole C interface: loading, drawing, conversion, options, the times and attributes of each element, melodic features for searching, Plaine & Easie validation and the editor.
 
@@ -24,7 +24,7 @@ using Verovio
 using Verovio
 
 tk = Toolkit(pageWidth = 2100, scale = 40)
-load_file!(tk, "score.mei")          # or .musicxml, .mxl, .abc
+load_file!(tk, "score.mei")          # or .musicxml, .mxl, .krn, .abc
 write("page1.svg", render_svg(tk, 1))
 
 midi = render_midi(tk)               # bytes of a Standard MIDI File

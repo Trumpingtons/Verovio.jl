@@ -124,6 +124,17 @@ end
         @test startswith(render_data(Toolkit(), text; scale = 50), "<svg")
     end
 
+    @testset "Humdrum" begin
+        # The scale in **kern, two bars of 4/4 in crotchets: middle C is c, the C above it cc
+        kern = "**kern\n*clefG2\n*M4/4\n=1\n4c\n4d\n4e\n4f\n=2\n4g\n4a\n4b\n4cc\n==\n*-\n"
+        tk = load_data!(Toolkit(), kern)
+        @test page_count(tk) == 1
+        @test mei_pitches(render_mei(tk)) == (PNAMES, OCTAVES)
+        notes = midi_notes(render_midi(tk))
+        @test first.(notes) == MIDI_PITCHES
+        @test last.(notes) == 0:7
+    end
+
     @testset "Plaine & Easie" begin
         # F major (B flat), 3/4: crotchets C D E, then a minim F and a crotchet G
         incipit = "@clef:G-2\n@keysig:bB\n@timesig:3/4\n@data:'4CDE/2F4G"
@@ -185,7 +196,5 @@ end
         @test_throws VerovioError load_file!(tk, joinpath(DATA, "no such file.mei"))
         @test_throws VerovioError load_data!(tk, "<mei xmlns=\"http://www.music-encoding.org/ns/mei\"><music>")
         @test_throws VerovioError set_input_from!(tk, "no such format")
-        # The library is built without Humdrum
-        @test_throws VerovioError load_data!(tk, "**kern\n4c\n*-\n")
     end
 end

@@ -2,8 +2,8 @@
     Verovio
 
 Julia interface to Verovio, the library of the RISM Digital Center that engraves music
-notation: it reads MEI, MusicXML, ABC, Plaine & Easie and other encodings, draws them as
-SVG, and writes MEI, Plaine & Easie, MIDI and timemaps.
+notation: it reads MEI, MusicXML, Humdrum, ABC, Plaine & Easie and other encodings, draws
+them as SVG, and writes MEI, Plaine & Easie, MIDI and timemaps. It does not write Humdrum.
 
 Every function takes a [`Toolkit`](@ref), which holds one loaded score and its options.
 
@@ -289,8 +289,8 @@ verovio_log(tk::Toolkit) = call(p -> string_from(ccall(cfunction(:vrvToolkit_get
 """
     load_data!(tk::Toolkit, data::AbstractString)
 
-Load a score from its text: MEI, MusicXML, ABC, Plaine & Easie, CMME, Volpiano or another
-encoding Verovio reads, found from the text unless set with
+Load a score from its text: MEI, MusicXML, Humdrum, ABC, Plaine & Easie, CMME, Volpiano or
+another encoding Verovio reads, found from the text unless set with
 [`set_input_from!`](@ref). The score is laid out with the toolkit's options. Throws a
 [`VerovioError`](@ref) with Verovio's log if it cannot be read.
 """
@@ -332,9 +332,8 @@ end
     set_input_from!(tk::Toolkit, format::AbstractString)
 
 Read the next data in `format` instead of finding it from the text: `"mei"`, `"musicxml"`
-(or `"xml"`), `"abc"`, `"pae"`, `"volpiano"`, `"cmme.xml"` or `"gabc"`. Verovio.jl's library
-is built without Humdrum, so it reads neither Humdrum nor MuseData nor EsAC, which Verovio
-reads through Humdrum.
+(or `"xml"`), `"humdrum"` (or `"hum"`), `"abc"`, `"pae"`, `"volpiano"`, `"cmme.xml"`,
+`"esac"` or `"gabc"`.
 """
 function set_input_from!(tk::Toolkit, format::AbstractString)
     ok = call(p -> ccall(cfunction(:vrvToolkit_setInputFrom), Bool, (Ptr{Cvoid}, Cstring), p,
