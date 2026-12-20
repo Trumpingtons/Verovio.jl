@@ -42,8 +42,9 @@ cmake --install build
 install_license COPYING COPYING.LESSER
 """
 
-# Verovio is written in C++20 (<ranges>, <concepts>, <filesystem>)
-sources, script = require_macos_sdk("14.0", sources, script; deployment_target="10.15")
+# Verovio is written in C++20 (<ranges>, <concepts>, <filesystem>, and from 6.5.0 <format>): the libc++ of the
+# macOS 15.0 SDK has std::format, whose floating-point std::to_chars macOS has from 13.3
+sources, script = require_macos_sdk("15.0", sources, script; deployment_target="13.3")
 
 # These are the platforms we will build for by default, unless further
 # platforms are passed in on the command line
@@ -64,4 +65,4 @@ dependencies = [
 
 # Build the tarballs, and possibly a `build.jl` as well.
 build_tarballs(ARGS, name, version, sources, script, platforms, products, dependencies;
-               julia_compat="1.6", preferred_gcc_version=v"12")
+               julia_compat="1.10", preferred_gcc_version=v"13")
