@@ -62,7 +62,7 @@ platforms = expand_cxxstring_abis(supported_platforms())
 # The products that we will ensure are always built
 products = [
     LibraryProduct("libverovio", :libverovio),
-    FileProduct("share/verovio/Bravura.xml", :verovio_bravura),
+    FileProduct("share/verovio/fonts/Bravura_metadata.json", :verovio_bravura),
 ]
 
 # Dependencies that must be installed before this package can be built
