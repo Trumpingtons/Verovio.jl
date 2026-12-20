@@ -1,0 +1,99 @@
+# Builds Verovio's library for every platform from deps/build_tarballs.jl, with Yggdrasil's
+# BinaryBuilder environment, publishes the builds in a release of this repository and writes the
+# Artifacts.toml that points at them, kept as this run's artifact to be committed.
+name: Build libverovio
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Tag of the release the libraries go in
+        default: libverovio-6.4.1
+
+env:
+  # Yggdrasil at the commit whose BinaryBuilder environment and macOS SDKs the build uses
+  YGGDRASIL_COMMIT: 1b9841b1cc188bb719eadaef6b5ce7ed991e8d3a
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - aarch64-apple-darwin
+          - aarch64-linux-gnu-cxx11
+          - aarch64-linux-musl-cxx11
+          - aarch64-unknown-freebsd
+          - armv6l-linux-gnueabihf-cxx11
+          - armv6l-linux-musleabihf-cxx11
+          - armv7l-linux-gnueabihf-cxx11
+          - armv7l-linux-musleabihf-cxx11
+          - i686-linux-gnu-cxx11
+          - i686-linux-musl-cxx11
+          - i686-w64-mingw32-cxx11
+          - powerpc64le-linux-gnu-cxx11
+          - riscv64-linux-gnu-cxx11
+          - x86_64-apple-darwin
+          - x86_64-linux-gnu-cxx11
+          - x86_64-linux-musl-cxx11
+          - x86_64-unknown-freebsd
+          - x86_64-w64-mingw32-cxx11
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space for the compilers
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Let BinaryBuilder's sandbox make user namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13.2"
+      - name: Yggdrasil, with the recipe in V/Verovio
+        run: |
+          git clone --filter=blob:none https://github.com/JuliaPackaging/Yggdrasil.git yggdrasil
+          git -C yggdrasil checkout "$YGGDRASIL_COMMIT"
+          mkdir -p yggdrasil/V/Verovio
+          cp deps/build_tarballs.jl yggdrasil/V/Verovio/
+      - name: Build
+        working-directory: yggdrasil/V/Verovio
+        env:
+          BINARYBUILDER_AUTOMATIC_APPLE: "true"
+          JULIA_PROJECT: ${{ github.workspace }}/yggdrasil/.ci/bb1_project
+        run: |
+          julia --color=yes -e 'import Pkg; Pkg.instantiate()'
+          julia --color=yes --threads 4 build_tarballs.jl --verbose "${{ matrix.platform }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libverovio-${{ matrix.platform }}
+          path: yggdrasil/V/Verovio/products/Verovio.v*.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: products
+          pattern: libverovio-*
+          merge-multiple: true
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13.2"
+      - name: Artifacts.toml
+        run: julia --color=yes deps/artifacts.jl products "${{ inputs.release }}"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ inputs.release }}" products/Verovio.v*.tar.gz \
+            --title "${{ inputs.release }}" \
+            --notes "Verovio's library, built from deps/build_tarballs.jl for every platform Verovio.jl runs on. Verovio is licensed under the GNU Lesser General Public License, version 3: each archive holds its licence in share/licenses/Verovio."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Artifacts.toml
+          path: Artifacts.toml
