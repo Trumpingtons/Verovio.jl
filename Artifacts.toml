@@ -1,174 +1,174 @@
 [[libverovio]]
 arch = "aarch64"
-git-tree-sha1 = "8596c83bb5d1682b04eb44dd48be641a893b3f54"
+git-tree-sha1 = "17a56a19a238e76155aa38d5101d7f89e6156ea8"
 os = "macos"
 
     [[libverovio.download]]
-    sha256 = "ca1a349b3f4d061ac6680bec48879af6172e237f4bf818db33740b923d454896"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.aarch64-apple-darwin.tar.gz"
+    sha256 = "5956f05eb3c8b91a3b71ba09608a5f4688177dbd77e16253fa53d34f98d41175"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.aarch64-apple-darwin.tar.gz"
 [[libverovio]]
 arch = "aarch64"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "7195c5e254b4f205e6824c9dd6975723d1c7f727"
+git-tree-sha1 = "6a98f76e74ff9fe264e6e4db02e2f76933ae5db2"
 libc = "glibc"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "48599673be966d0e58b06647db1ae46f5858c52f7c04ddaa14f16138757270f8"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.aarch64-linux-gnu-cxx11.tar.gz"
+    sha256 = "fa93a676769f23e23286a5996dcbf6b6740ecae6a4e474f41fbcea320028c2b9"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.aarch64-linux-gnu-cxx11.tar.gz"
 [[libverovio]]
 arch = "aarch64"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "b167983032088855e492bf1234b7825cd2c60271"
+git-tree-sha1 = "8116bc142e4cf13d1135593f81530edd1caf2f96"
 libc = "musl"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "851bfd509c73c5c8b6ce190d0fcca2e28ff3fbad944d6f25223bf22b9c21560b"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.aarch64-linux-musl-cxx11.tar.gz"
+    sha256 = "6eb739a09cea589a8fa79c03fbd29e8fc5a55067a1977eeed765eb62f5205971"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.aarch64-linux-musl-cxx11.tar.gz"
 [[libverovio]]
 arch = "aarch64"
-git-tree-sha1 = "7b65cebad5ab567814a305895e49eda764466437"
+git-tree-sha1 = "026a9822421963ec381b6d0f7386b1b75417b951"
 os = "freebsd"
 
     [[libverovio.download]]
-    sha256 = "7a261a44981d1a08c5344f3455855fb1bbad7c8590f609776b83d9d89073f28b"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.aarch64-unknown-freebsd.tar.gz"
+    sha256 = "c3231439850837f33f253b1b7fbf99f17c7ebca9915b27e392200798f4fd23fc"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.aarch64-unknown-freebsd.tar.gz"
 [[libverovio]]
 arch = "armv6l"
 call_abi = "eabihf"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "c814f73e7d9363ba67aa5cc6de201c2cfb7b5fcf"
+git-tree-sha1 = "0446f5af607029d27f50e7fab9adffb28e782b26"
 libc = "glibc"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "87b01f5e1b56af2ddd8f9045d15bbccd0d4dbb35892fe0137db665920b9ab0c2"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.armv6l-linux-gnueabihf-cxx11.tar.gz"
+    sha256 = "b238b571aedb856df894262258b8f31e01fd91a2f2b745d98374762d60ca6b55"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.armv6l-linux-gnueabihf-cxx11.tar.gz"
 [[libverovio]]
 arch = "armv6l"
 call_abi = "eabihf"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "759dabddd0816e7799888938a7636cb51611e29c"
+git-tree-sha1 = "ae9f09c97ab6bbbe694712829c3d973e94577c6f"
 libc = "musl"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "9f63477b8908f0a1ccf655a3fad841b64d9d66686419c32180c8a3dfa21dcd74"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.armv6l-linux-musleabihf-cxx11.tar.gz"
+    sha256 = "723e2fb063eb119b1a6c71c83e38d174dc56db6a6430c55bd95f9041ecd87df2"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.armv6l-linux-musleabihf-cxx11.tar.gz"
 [[libverovio]]
 arch = "armv7l"
 call_abi = "eabihf"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "b14f1eb4597e340b45c2896680a03a80fc0dcaec"
+git-tree-sha1 = "57fa0569505bf99dda24395156f9053f9a678ffa"
 libc = "glibc"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "fbbdb58f4696d481a74513ee11add027feb388587f8f22a7c9f7b4ad51030802"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.armv7l-linux-gnueabihf-cxx11.tar.gz"
+    sha256 = "cf40abb1090135d1a006d5f35ad0201f5050315770db993c0ab4bfeddc011b31"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.armv7l-linux-gnueabihf-cxx11.tar.gz"
 [[libverovio]]
 arch = "armv7l"
 call_abi = "eabihf"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "94894414543a0c9c6f1d8596c2d912f7a799e267"
+git-tree-sha1 = "4616570d2e9b3d9cefe074996741f3fae6c55b9a"
 libc = "musl"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "b21a0f06bf71d30914b39e98bb58fb43a33829a0df0e5663843b8bb09c366f22"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.armv7l-linux-musleabihf-cxx11.tar.gz"
+    sha256 = "f3bd9ad6b43a5318ccd2bd1a5f6ce5aab068688f2d36a2ccef9c2a9e4140c9ef"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.armv7l-linux-musleabihf-cxx11.tar.gz"
 [[libverovio]]
 arch = "i686"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "c86eb7b87e33e8bc6db39ee93cc14ca7bcf9867e"
+git-tree-sha1 = "840fd3996ecc3af77661570a22b244b967874e0d"
 libc = "glibc"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "258a4059a7ac91d62daa2e4fffb8bf6319e0954343ee6225e1530b6d1ad39861"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.i686-linux-gnu-cxx11.tar.gz"
+    sha256 = "5fa305e587160c2b6c27b22495ef5cade628f53e3384b516f1d493c9c12ac81e"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.i686-linux-gnu-cxx11.tar.gz"
 [[libverovio]]
 arch = "i686"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "5a91caa85d0268745f1d5ee9246e41b2a079646f"
+git-tree-sha1 = "61cd8cd6f8d8374d93736f7f74b12863d8438f94"
 libc = "musl"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "2c04e2a8ac1050492dcff4c7b0673d0458ff9aab187ec25767e97122ef967095"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.i686-linux-musl-cxx11.tar.gz"
+    sha256 = "15bb49519c20f3ab2465b231ef3fc7096e368319b602124bf3d027346b5440bb"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.i686-linux-musl-cxx11.tar.gz"
 [[libverovio]]
 arch = "i686"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "ea7fb5e6b8ccc8f05f0335674392b61f3647159e"
+git-tree-sha1 = "3c0911056fff36cbe8d5573672fd8b88bf5e768e"
 os = "windows"
 
     [[libverovio.download]]
-    sha256 = "0ca9f70a4c6f5fbc9a386e72240fff5313a8c2708027a9b9c7f118a3b3519996"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.i686-w64-mingw32-cxx11.tar.gz"
+    sha256 = "da5913b8315c92083c33aa258960a93c8684fd48be19c984474d78757c8b14c7"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.i686-w64-mingw32-cxx11.tar.gz"
 [[libverovio]]
 arch = "powerpc64le"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "30f98731a90b772a33d9060146c4a3e1c40000f5"
+git-tree-sha1 = "87e491efb9061638b62b723b03f30b7a5b5dbc89"
 libc = "glibc"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "32d20fe0513242a2597b77f2d778c94084573895e58652fed893c20852d0101c"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.powerpc64le-linux-gnu-cxx11.tar.gz"
+    sha256 = "6f61878eca2273f0ea258a9ff75a35f137671ec230bc9f86d68ae4eebe577efe"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.powerpc64le-linux-gnu-cxx11.tar.gz"
 [[libverovio]]
 arch = "riscv64"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "e12886bf4aa8f659d1490aaca64ec201317338ab"
+git-tree-sha1 = "837e81ad02c4c31b8e126356174d7977653357a9"
 libc = "glibc"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "e5e411191031aa892a31bd861c887068e364dd00a91732285c23d4cf97f0d92b"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.riscv64-linux-gnu-cxx11.tar.gz"
+    sha256 = "250376efeda13793ae2497c984381ada90f6e4c6c55c5cf6c5ef7aaca34c2e0f"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.riscv64-linux-gnu-cxx11.tar.gz"
 [[libverovio]]
 arch = "x86_64"
-git-tree-sha1 = "9810afd8faef449934ed2402714f222d4b301706"
+git-tree-sha1 = "3b060bf071d0fedc22595625303c9eacc634988c"
 os = "macos"
 
     [[libverovio.download]]
-    sha256 = "a974e1244eb764f3848228df53ac119d71d64f3260684e67efd8c44a6acea70f"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.x86_64-apple-darwin.tar.gz"
+    sha256 = "4b14e8be7d16c46c16e16b739b0fea2dec56b34f1a763612474ed770968d868f"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.x86_64-apple-darwin.tar.gz"
 [[libverovio]]
 arch = "x86_64"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "b3bb51390d1168fb98c737ca1dba057f3953ad6f"
+git-tree-sha1 = "5bb0360835e14948d91053d90c117a518ef81718"
 libc = "glibc"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "3c04a15acc9172f648a4eaa0db49aca01e6dcd3c540ce6b26db37e9aa0ff92c9"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.x86_64-linux-gnu-cxx11.tar.gz"
+    sha256 = "a940bc976c599071167bc22390123ba79c211fb5866968268e0c7cc1b0e08ccf"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.x86_64-linux-gnu-cxx11.tar.gz"
 [[libverovio]]
 arch = "x86_64"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "424eb771f39aae3b8af1ab22bb8b102622721919"
+git-tree-sha1 = "42813de7c251a8a2864d1798c49e4eca14e6f777"
 libc = "musl"
 os = "linux"
 
     [[libverovio.download]]
-    sha256 = "65331e648354f8bc83d112b74eb135995c35a9a5a930a353919b49486beec72a"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.x86_64-linux-musl-cxx11.tar.gz"
+    sha256 = "d1f18a70bc78f3b145aef6a1151af11c385191845cf690a216fa2d5c75cf275b"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.x86_64-linux-musl-cxx11.tar.gz"
 [[libverovio]]
 arch = "x86_64"
-git-tree-sha1 = "32bfc0e5cb002b99b89ea8e6de8d794f26af335e"
+git-tree-sha1 = "257d72f4ddd440356812c0da3fe56cdcbd7b684b"
 os = "freebsd"
 
     [[libverovio.download]]
-    sha256 = "418e996e9fbc7b66c2eb3e0d275ec96ee1d3c91c2f43d64e86cf0d531e527ab8"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.x86_64-unknown-freebsd.tar.gz"
+    sha256 = "a43834feec475366a923b19c06e07d33b58f906387b02708ffc13696cb5e24dd"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.x86_64-unknown-freebsd.tar.gz"
 [[libverovio]]
 arch = "x86_64"
 cxxstring_abi = "cxx11"
-git-tree-sha1 = "7557da4827fa6cda98e9f8b3594f3ff864587cc9"
+git-tree-sha1 = "6684bda30419f529466f3db162cfc669c9594b38"
 os = "windows"
 
     [[libverovio.download]]
-    sha256 = "002ff348885069e606f58a9284a1043814ef61007ed3e4143d81faacf48a3208"
-    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.4.1/Verovio.v6.4.1.x86_64-w64-mingw32-cxx11.tar.gz"
+    sha256 = "c3e2b0a99af8360913234381f35963d3017e856b271b124c4d1bf39843991b87"
+    url = "https://github.com/Trumpingtons/Verovio.jl/releases/download/libverovio-6.5.0/Verovio.v6.5.0.x86_64-w64-mingw32-cxx11.tar.gz"
