@@ -2,8 +2,8 @@
     Verovio
 
 Julia interface to Verovio, the library of the RISM Digital Center that engraves music
-notation: it reads MEI, MusicXML, Humdrum, ABC, Plaine & Easie and other encodings, draws
-them as SVG, and writes MEI, Humdrum, Plaine & Easie, MIDI and timemaps.
+notation: it reads MEI, MusicXML, ABC, Plaine & Easie and other encodings, draws them as
+SVG, and writes MEI, Plaine & Easie, MIDI and timemaps.
 
 Every function takes a [`Toolkit`](@ref), which holds one loaded score and its options.
 
@@ -26,10 +26,9 @@ export Toolkit, VerovioError
 export version, toolkit_id, verovio_log, enable_log, enable_log_to_buffer
 export load_data!, load_file!, load_zip!, set_input_from!, set_output_to!
 export page_count, render_svg, save_svg, render_data
-export render_mei, save_file, render_humdrum, save_humdrum, render_pae, save_pae
+export render_mei, save_file, render_pae, save_pae
 export render_midi, save_midi, render_timemap, save_timemap, render_expansion_map,
     save_expansion_map
-export convert_humdrum_to_humdrum, convert_humdrum_to_midi, convert_mei_to_humdrum
 export validate_pae, validate_pae_file
 export options, default_options, available_options, option_usage, set_options!,
     reset_options!
@@ -56,20 +55,18 @@ end
 
 Base.showerror(io::IO, error::VerovioError) = print(io, "VerovioError: ", error.message)
 
-# Every function of Verovio's C interface (tools/c_wrapper.h), looked up once, when the
-# library is opened, so that a finalizer never has to take a lock to find one.
+# The functions of Verovio's C interface (tools/c_wrapper.h) that Verovio.jl calls, looked up
+# once, when the library is opened, so that a finalizer never has to take a lock to find one.
 const NAMES = (
     :enableLog, :enableLogToBuffer,
     :vrvToolkit_constructorNoResource, :vrvToolkit_constructorResourcePath,
     :vrvToolkit_destructor,
-    :vrvToolkit_convertHumdrumToHumdrum, :vrvToolkit_convertHumdrumToMIDI,
-    :vrvToolkit_convertMEIToHumdrum,
     :vrvToolkit_edit, :vrvToolkit_editResponse, :vrvToolkit_editStatus,
     :vrvToolkit_getAvailableOptions, :vrvToolkit_getDefaultOptions,
     :vrvToolkit_getDescriptiveFeatures, :vrvToolkit_getElementAttr,
     :vrvToolkit_getElementsAtTime, :vrvToolkit_getExpansionIdsForElement,
-    :vrvToolkit_getHumdrum, :vrvToolkit_getHumdrumFile, :vrvToolkit_getID, :vrvToolkit_getLog,
-    :vrvToolkit_getMEI, :vrvToolkit_getMIDIValuesForElement, :vrvToolkit_getNotatedIdForElement,
+    :vrvToolkit_getID, :vrvToolkit_getLog, :vrvToolkit_getMEI,
+    :vrvToolkit_getMIDIValuesForElement, :vrvToolkit_getNotatedIdForElement,
     :vrvToolkit_getOptionUsageString, :vrvToolkit_getOptions, :vrvToolkit_getPageCount,
     :vrvToolkit_getPageWithElement, :vrvToolkit_getResourcePath, :vrvToolkit_getScale,
     :vrvToolkit_getTimeForElement, :vrvToolkit_getTimesForElement, :vrvToolkit_getVersion,
@@ -262,7 +259,7 @@ end
 """
     version(tk::Toolkit = Toolkit(resources = nothing))
 
-Verovio's version, as Verovio writes it, such as `"6.4.1-fbe8f46"`.
+Verovio's version, as Verovio writes it, such as `"6.5.0-9e1e228"`.
 """
 version(tk::Toolkit) = call(p -> string_from(ccall(cfunction(:vrvToolkit_getVersion),
     Ptr{UInt8}, (Ptr{Cvoid},), p)), tk)
@@ -292,8 +289,8 @@ verovio_log(tk::Toolkit) = call(p -> string_from(ccall(cfunction(:vrvToolkit_get
 """
     load_data!(tk::Toolkit, data::AbstractString)
 
-Load a score from its text: MEI, MusicXML, Humdrum, ABC, Plaine & Easie, CMME, Volpiano or
-another encoding Verovio reads, found from the text unless set with
+Load a score from its text: MEI, MusicXML, ABC, Plaine & Easie, CMME, Volpiano or another
+encoding Verovio reads, found from the text unless set with
 [`set_input_from!`](@ref). The score is laid out with the toolkit's options. Throws a
 [`VerovioError`](@ref) with Verovio's log if it cannot be read.
 """
@@ -335,8 +332,9 @@ end
     set_input_from!(tk::Toolkit, format::AbstractString)
 
 Read the next data in `format` instead of finding it from the text: `"mei"`, `"musicxml"`
-(or `"xml"`), `"humdrum"` (or `"hum"`), `"abc"`, `"pae"`, `"volpiano"`, `"cmme.xml"`,
-`"esac"` or `"gabc"`.
+(or `"xml"`), `"abc"`, `"pae"`, `"volpiano"`, `"cmme.xml"` or `"gabc"`. Verovio.jl's library
+is built without Humdrum, so it reads neither Humdrum nor MuseData nor EsAC, which Verovio
+reads through Humdrum.
 """
 function set_input_from!(tk::Toolkit, format::AbstractString)
     ok = call(p -> ccall(cfunction(:vrvToolkit_setInputFrom), Bool, (Ptr{Cvoid}, Cstring), p,
@@ -348,9 +346,8 @@ end
 """
     set_output_to!(tk::Toolkit, format::AbstractString)
 
-Set the format Verovio writes to: `"mei"`, `"humdrum"` (or `"hum"`), `"pae"`, `"midi"`,
-`"hummidi"`, `"timemap"` or `"expansionmap"`; it matters to Verovio's own handling of some
-encodings, such as Humdrum.
+Set the format Verovio writes to: `"mei"`, `"pae"`, `"midi"`, `"timemap"` or
+`"expansionmap"`; it matters to Verovio's own handling of some encodings.
 """
 function set_output_to!(tk::Toolkit, format::AbstractString)
     ok = call(p -> ccall(cfunction(:vrvToolkit_setOutputTo), Bool, (Ptr{Cvoid}, Cstring), p,
@@ -432,26 +429,6 @@ function save_file(tk::Toolkit, path::AbstractString; options...)
     ok = call(p -> ccall(cfunction(:vrvToolkit_saveFile), Bool, (Ptr{Cvoid}, Cstring, Cstring),
         p, path, options_json(options)), tk)
     check(ok, tk, "Verovio could not write MEI to $path")
-    path
-end
-
-"""
-    render_humdrum(tk::Toolkit)
-
-The loaded score in Humdrum (`**kern`).
-"""
-render_humdrum(tk::Toolkit) = call(p -> string_from(ccall(cfunction(:vrvToolkit_getHumdrum),
-    Ptr{UInt8}, (Ptr{Cvoid},), p)), tk)
-
-"""
-    save_humdrum(tk::Toolkit, path::AbstractString)
-
-Write the loaded score in Humdrum to a file.
-"""
-function save_humdrum(tk::Toolkit, path::AbstractString)
-    ok = call(p -> ccall(cfunction(:vrvToolkit_getHumdrumFile), Bool, (Ptr{Cvoid}, Cstring), p,
-        path), tk)
-    check(ok, tk, "Verovio could not write Humdrum to $path")
     path
 end
 
@@ -543,37 +520,6 @@ function save_expansion_map(tk::Toolkit, path::AbstractString)
     check(ok, tk, "Verovio could not write the expansion map to $path")
     path
 end
-
-"""
-    convert_humdrum_to_humdrum(tk::Toolkit, data::AbstractString)
-
-Humdrum data passed through Verovio's Humdrum filters (those named in the data's `!!!filter`
-lines), as Humdrum.
-"""
-convert_humdrum_to_humdrum(tk::Toolkit, data::AbstractString) = call(p -> string_from(ccall(
-    cfunction(:vrvToolkit_convertHumdrumToHumdrum), Ptr{UInt8}, (Ptr{Cvoid}, Cstring), p,
-    data)), tk)
-
-"""
-    convert_humdrum_to_midi(tk::Toolkit, data::AbstractString)
-
-Humdrum data as a Standard MIDI File, in bytes, without laying out a score.
-"""
-function convert_humdrum_to_midi(tk::Toolkit, data::AbstractString)
-    text = call(p -> string_from(ccall(cfunction(:vrvToolkit_convertHumdrumToMIDI), Ptr{UInt8},
-        (Ptr{Cvoid}, Cstring), p, data)), tk)
-    check(!isempty(text), tk, "Verovio could not convert the Humdrum data to MIDI")
-    base64decode(text)
-end
-
-"""
-    convert_mei_to_humdrum(tk::Toolkit, data::AbstractString)
-
-MEI data as Humdrum, without laying out a score.
-"""
-convert_mei_to_humdrum(tk::Toolkit, data::AbstractString) = call(p -> string_from(ccall(
-    cfunction(:vrvToolkit_convertMEIToHumdrum), Ptr{UInt8}, (Ptr{Cvoid}, Cstring), p, data)),
-    tk)
 
 """
     validate_pae(tk::Toolkit, data::AbstractString)
@@ -780,7 +726,7 @@ The times of an element in score time and in real time: its onsets and offsets i
 (`qfracOn`, `qfracOff`, `qfracDuration`, each a numerator and a denominator) and in
 milliseconds (`tstampOn`, `tstampOff`), one of each for every time it is played.
 
-In Verovio 6.4.1 every time is 0 unless the toolkit was made with `expandNever = true`:
+In Verovio 6.4.1 and 6.5.0 every time is 0 unless the toolkit was made with `expandNever = true`:
 Verovio finds the element in the drawn score but computes the times on the copy it makes
 for MIDI. [`time_for_element`](@ref) and [`midi_values_for_element`](@ref) give the right
 times either way.

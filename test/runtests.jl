@@ -86,14 +86,6 @@ end
         tk = Toolkit()
         load_file!(tk, MEI_SCALE)
 
-        # Humdrum: **kern writes a crotchet middle C as 4c and the C above as 4cc
-        humdrum = render_humdrum(tk)
-        @test occursin("**kern", humdrum)
-        kern = [first(split(line, '\t')) for line in split(humdrum, '\n')]
-        tokens = filter(token -> occursin(r"^[^!*=]", token), kern)
-        @test tokens == ["4c", "4d", "4e", "4f", "4g", "4a", "4b", "4cc"]
-        @test occursin("**kern", convert_mei_to_humdrum(tk, read(MEI_SCALE, String)))
-
         # Plaine & Easie: the pitch letters of the data, with the bar line between the bars
         pae = render_pae(tk)
         data = last(split(pae, "@data:"))
@@ -111,7 +103,6 @@ end
             @test mei_pitches(read(joinpath(folder, "scale.mei"), String)) == (PNAMES, OCTAVES)
             @test read(save_midi(tk, joinpath(folder, "scale.mid"))) == bytes
             @test occursin("<svg", read(save_svg(tk, joinpath(folder, "scale.svg")), String))
-            @test occursin("**kern", read(save_humdrum(tk, joinpath(folder, "scale.krn")), String))
             @test isfile(save_pae(tk, joinpath(folder, "scale.pae")))
             @test isfile(save_timemap(tk, joinpath(folder, "scale.json")))
         end
@@ -194,5 +185,7 @@ end
         @test_throws VerovioError load_file!(tk, joinpath(DATA, "no such file.mei"))
         @test_throws VerovioError load_data!(tk, "<mei xmlns=\"http://www.music-encoding.org/ns/mei\"><music>")
         @test_throws VerovioError set_input_from!(tk, "no such format")
+        # The library is built without Humdrum
+        @test_throws VerovioError load_data!(tk, "**kern\n4c\n*-\n")
     end
 end

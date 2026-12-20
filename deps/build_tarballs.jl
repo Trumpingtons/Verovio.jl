@@ -1,5 +1,6 @@
-# The recipe of Verovio_jll as proposed to Yggdrasil (JuliaPackaging/Yggdrasil#16202), from which
-# .github/workflows/libverovio.yml builds the libraries of Verovio.jl's Artifacts.toml. Run from
+# The recipe of Verovio_jll proposed to Yggdrasil (JuliaPackaging/Yggdrasil#16202), for Verovio
+# 6.5.0 and without Humdrum, from which .github/workflows/libverovio.yml builds the libraries of
+# Verovio.jl's Artifacts.toml. Run from
 # V/Verovio of a checkout of Yggdrasil, whose platforms/macos_sdks.jl it includes. It accepts some
 # limited command-line arguments: `julia build_tarballs.jl --help` shows them.
 using BinaryBuilder, Pkg
@@ -8,12 +9,12 @@ const YGGDRASIL_DIR = "../.."
 include(joinpath(YGGDRASIL_DIR, "platforms", "macos_sdks.jl"))
 
 name = "Verovio"
-version = v"6.4.1"
+version = v"6.5.0"
 
 # Collection of sources required to complete build
 sources = [
     GitSource("https://github.com/rism-digital/verovio.git",
-              "fbe8f4695ab0a123cb096e0cf92354b44f7a2fb8"),
+              "9e1e228b9a1ced82140fc786e083949e1ff5216e"),
 ]
 
 # Bash recipe for building across all platforms
@@ -26,13 +27,15 @@ sed -i 's|#include "win_time.h"|#ifdef __MINGW32__\n#include <sys/time.h>\n#else
 # InsertNoteInChordMode returns a bool: NULL, which is nullptr on aarch64 FreeBSD, does not convert to one
 sed -i 's/if (!note) return NULL;/if (!note) return false;/' src/editortoolkit_cmn.cpp
 
-# Verovio's C interface (tools/c_wrapper.h) as a shared library, with every input format
-# it builds by default, Plaine & Easie included, and its fonts and data in share/verovio
+# Verovio's C interface (tools/c_wrapper.h) as a shared library, with every input format it
+# builds by default, Plaine & Easie included, but Humdrum, and so MuseData and EsAC, which
+# Verovio reads through Humdrum; and its fonts and data in share/verovio
 cmake -S cmake -B build \
     -DCMAKE_INSTALL_PREFIX=${prefix} \
     -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TARGET_TOOLCHAIN} \
     -DCMAKE_BUILD_TYPE=Release \
-    -DBUILD_AS_LIBRARY=ON
+    -DBUILD_AS_LIBRARY=ON \
+    -DNO_HUMDRUM_SUPPORT=ON
 cmake --build build --parallel ${nproc}
 cmake --install build
 

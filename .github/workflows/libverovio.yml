@@ -8,7 +8,7 @@ on:
     inputs:
       release:
         description: Tag of the release the libraries go in
-        default: libverovio-6.4.1
+        default: libverovio-6.5.0
 
 env:
   # Yggdrasil at the commit whose BinaryBuilder environment and macOS SDKs the build uses
