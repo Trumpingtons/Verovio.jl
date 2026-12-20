@@ -1,0 +1,21 @@
+name = "Verovio"
+uuid = "505f46b4-e2ad-4f83-9a2a-eb1f69f8ea89"
+authors = ["Antonio Saragga"]
+
+[deps]
+Base64 = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+Libdl = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
+
+[compat]
+Base64 = "1"
+JSON = "0.21, 1"
+Libdl = "1"
+julia = "1.10"
+
+[extras]
+MIDI = "f57c4921-e30c-5f49-b073-3f2f2ada663e"
+Test = "8dfa591a-55c9-5ff9-9d77-2e53d9b6dbb5"
+
+[targets]
+test = ["MIDI", "Test"]
