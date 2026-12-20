@@ -26,6 +26,15 @@ cd $WORKSPACE/srcdir/verovio
 sed -i 's|#include "win_time.h"|#ifdef __MINGW32__\n#include <sys/time.h>\n#else\n#include "win_time.h"\n#endif|' src/vrv.cpp
 # InsertNoteInChordMode returns a bool: NULL, which is nullptr on aarch64 FreeBSD, does not convert to one
 sed -i 's/if (!note) return NULL;/if (!note) return false;/' src/editortoolkit_cmn.cpp
+# The messages of the Plaine & Easie reader as plain strings: GCC 13 cannot build a std::map of std::format_string
+# ('this' is not a constant expression), and they are formatted at run time anyway (StringFormatDynamic)
+sed -i 's/std::map<int, std::format_string<std::string>> PAEInput::s_errCodes/std::map<int, std::string_view> PAEInput::s_errCodes/; s/s_errCodes.at(errCode).get()/s_errCodes.at(errCode)/' src/iopae.cpp
+sed -i 's/static const std::map<int, std::format_string<std::string>> s_errCodes;/static const std::map<int, std::string_view> s_errCodes;/' include/vrv/iopae.h
+# The libc++ of macOS SDK 15.0 and of FreeBSD has no std::from_chars for floating point: there pugixml reads numbers
+# with strtod, in the C locale, which is Julia's
+if [[ "${target}" == *-apple-* ]] || [[ "${target}" == *-freebsd* ]]; then
+    sed -i '/add_compile_definitions(PUGIXML_CHARCONV_FLOAT)/d' cmake/CMakeLists.txt
+fi
 
 # Verovio's C interface (tools/c_wrapper.h) as a shared library, with every input format it
 # builds by default, Plaine & Easie included, but Humdrum, and so MuseData and EsAC, which
