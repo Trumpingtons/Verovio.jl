@@ -6,7 +6,12 @@ Verovio.jl covers Verovio's whole C interface: loading, drawing, conversion, opt
 
 ## Installation
 
-Verovio.jl calls Verovio's shared library. Set `VEROVIO_PREFIX` to the folder Verovio is installed in, with the library in `lib` (`bin` on Windows) and its fonts and data in `share/verovio`:
+```julia
+import Pkg
+Pkg.add(url = "https://github.com/Trumpingtons/Verovio.jl")
+```
+
+Verovio.jl calls Verovio's shared library, which Pkg installs with it on Linux, macOS, Windows and FreeBSD. To use another build of Verovio, set `VEROVIO_PREFIX` to the folder it is installed in, with the library in `lib` (`bin` on Windows) and its fonts and data in `share/verovio`:
 
 ```julia
 ENV["VEROVIO_PREFIX"] = "/path/to/verovio"

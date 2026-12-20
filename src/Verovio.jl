@@ -16,7 +16,9 @@ svg = render_svg(tk, 1)
 """
 module Verovio
 
+using Artifacts: artifact_hash, artifact_path, artifact_exists
 using Base64: base64decode
+using CompilerSupportLibraries_jll
 using JSON
 using Libdl
 
@@ -97,15 +99,27 @@ function library_file(prefix::AbstractString)
     joinpath(prefix, "lib", Sys.isapple() ? "libverovio.dylib" : "libverovio.so")
 end
 
+const ARTIFACTS_TOML = joinpath(dirname(@__DIR__), "Artifacts.toml")
+
+# The folder of Verovio's library: VEROVIO_PREFIX if it is set, else the build of
+# Artifacts.toml for this computer, which Pkg installs with Verovio.jl.
+function library_prefix()
+    prefix = get(ENV, "VEROVIO_PREFIX", "")
+    isempty(prefix) || return prefix
+    hash = isfile(ARTIFACTS_TOML) ? artifact_hash("libverovio", ARTIFACTS_TOML) : nothing
+    hash === nothing && throw(VerovioError("Verovio.jl has no build of Verovio for this computer " *
+        "($(Base.BinaryPlatforms.triplet(Base.BinaryPlatforms.HostPlatform()))): set " *
+        "ENV[\"VEROVIO_PREFIX\"] to the folder Verovio is installed in, with the library in " *
+        (Sys.iswindows() ? "bin" : "lib") * " and its resources in share/verovio"))
+    artifact_exists(hash) || throw(VerovioError("Verovio's library is not installed: " *
+        "run `import Pkg; Pkg.instantiate()`"))
+    artifact_path(hash)
+end
+
 function open_library()
     lock(GLOBAL_LOCK) do
         LIBRARY[] == C_NULL || return
-        prefix = get(ENV, "VEROVIO_PREFIX", "")
-        if isempty(prefix)
-            throw(VerovioError("Verovio's library is not found: set ENV[\"VEROVIO_PREFIX\"] " *
-                "to the folder Verovio is installed in, with the library in " *
-                (Sys.iswindows() ? "bin" : "lib") * " and its resources in share/verovio"))
-        end
+        prefix = library_prefix()
         file = library_file(prefix)
         isfile(file) || throw(VerovioError("Verovio's library is not found at $file"))
         handle = Libdl.dlopen(file)

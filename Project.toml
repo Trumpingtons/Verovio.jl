@@ -4,12 +4,16 @@ authors = ["Antonio Saragga"]
 version = "0.1.3"
 
 [deps]
+Artifacts = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
 Base64 = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
+CompilerSupportLibraries_jll = "e66e0078-7015-5450-92f7-15fbd957f2ae"
 JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
 Libdl = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
 
 [compat]
+Artifacts = "1"
 Base64 = "1"
+CompilerSupportLibraries_jll = "1"
 JSON = "0.21, 1"
 Libdl = "1"
 julia = "1.10"
