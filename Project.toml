@@ -20,7 +20,7 @@ julia = "1.10"
 
 [extras]
 MIDI = "f57c4921-e30c-5f49-b073-3f2f2ada663e"
-Test = "8dfa591a-55c9-5ff9-9d77-2e53d9b6dbb5"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
 test = ["MIDI", "Test"]
