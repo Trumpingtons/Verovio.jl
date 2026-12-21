@@ -26,6 +26,9 @@ cd $WORKSPACE/srcdir/verovio
 sed -i 's|#include "win_time.h"|#ifdef __MINGW32__\n#include <sys/time.h>\n#else\n#include "win_time.h"\n#endif|' src/vrv.cpp
 # InsertNoteInChordMode returns a bool: NULL, which is nullptr on aarch64 FreeBSD, does not convert to one
 sed -i 's/if (!note) return NULL;/if (!note) return false;/' src/editortoolkit_cmn.cpp
+# The Humdrum reader's debugging lines, left in 6.5.0 at the start of a line ("ENTERING SET TIMESIG", "GOT HERE AAA"),
+# which print to standard error each time it reads a time signature or a mensuration; each a whole statement
+sed -i '/^cerr << /d' src/iohumdrum.cpp
 # The messages of the Plaine & Easie reader as plain strings: GCC 13 cannot build a std::map of std::format_string
 # ('this' is not a constant expression), and they are formatted at run time anyway (StringFormatDynamic)
 sed -i 's/std::map<int, std::format_string<std::string>> PAEInput::s_errCodes/std::map<int, std::string_view> PAEInput::s_errCodes/; s/s_errCodes.at(errCode).get()/s_errCodes.at(errCode)/' src/iopae.cpp
